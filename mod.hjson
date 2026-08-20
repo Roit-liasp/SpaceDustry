@@ -1,0 +1,8 @@
+displayName: "SpaceDustry"
+name: "SpaceDustry"
+author: "roit"
+main: "com.roit.spacedustry.SpaceDustry"
+description: "An overhaul expansion for Ekir. SpaceDustry introduces a realistic space-era tech tree built entirely on Ekir's unique chemistry and harsh environment."
+version: 0.2b
+minGameVersion: 158
+java: true

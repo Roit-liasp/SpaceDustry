@@ -3,6 +3,8 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+// Yeah, this code is complete horseshit, I'm too lazy to refactor it right now.
+
 package com.roit.spacedustry.ui;
 
 import arc.Core;
@@ -16,7 +18,7 @@ import mindustry.ui.dialogs.BaseDialog;
 
 public class SpaceDustryCalcDialog extends BaseDialog {
 
-    private static final int BUILTIN_NOTE_COUNT = 4;
+    private static final int BUILTIN_NOTE_COUNT = 5;
 
     private final StringBuilder expression = new StringBuilder();
     private Label displayLabel;

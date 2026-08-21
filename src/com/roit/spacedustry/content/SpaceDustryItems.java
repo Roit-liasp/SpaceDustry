@@ -11,6 +11,7 @@ import mindustry.type.Liquid;
 
 public class SpaceDustryItems {
     public static Liquid oxygen;
+    public static Liquid oxyhydrogen;
     public static Item bgsaProcessor;
 
     public static void load() {
@@ -18,8 +19,15 @@ public class SpaceDustryItems {
             gas = true;
             alwaysUnlocked = true;
             heatCapacity = 0.1f;
-            explosiveness = 0.2f;
-            flammability = 0.1f;
+            explosiveness = 0.6f;
+            flammability = 0.8f;
+        }};
+
+        oxyhydrogen = new Liquid("oxyhydrogen", Color.valueOf("93acd4")) {{
+            gas = true;
+            heatCapacity = 0.05f;
+            explosiveness = 1.8f;
+            flammability = 2.0f;
         }};
 
         bgsaProcessor = new Item("bgsa-processor", Color.valueOf("48a270")) {{

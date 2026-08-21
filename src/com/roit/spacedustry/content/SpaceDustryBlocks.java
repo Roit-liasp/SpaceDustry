@@ -6,6 +6,9 @@
 package com.roit.spacedustry.content;
 
 import arc.graphics.Color;
+import com.roit.spacedustry.world.blocks.production.AssemblyMachine;
+import com.roit.spacedustry.world.blocks.production.MultiHeatProducer;
+import com.roit.spacedustry.world.blocks.production.MultiRecipeCrafter;
 import mindustry.content.Items;
 import mindustry.content.Liquids;
 import mindustry.gen.Sounds;
@@ -19,7 +22,10 @@ import mindustry.world.meta.BlockGroup;
 
 public class SpaceDustryBlocks {
     public static Block oxygenElectrolyzer;
+    public static Block oxyhydrogenMixer;
+    public static Block oxyhydrogenHeater;
     public static Block bgsaArcPrintFabricator;
+    public static Block assemblyMachine;
 
     public static void load() {
         oxygenElectrolyzer = new GenericCrafter("oxygen-electrolyzer") {{
@@ -72,7 +78,75 @@ public class SpaceDustryBlocks {
             );
             liquidOutputDirections = new int[]{1, 3};
         }};
+
+        oxyhydrogenMixer = new GenericCrafter("oxyhydrogen-mixer") {{
+            requirements(Category.crafting, ItemStack.with(
+                Items.beryllium, 60,
+                Items.silicon, 40
+            ));
+
+            size = 3;
+            craftTime = 20f;
+            hasLiquids = true;
+            hasPower = true;
+
+            consumePower(0.2f);
+
+            consumeLiquid(SpaceDustryItems.oxygen, 3f / 60f);
+            consumeLiquid(Liquids.hydrogen, 6f / 60f);
+
+            outputLiquid = new LiquidStack(SpaceDustryItems.oxyhydrogen, 9f / 60f);
+
+            drawer = new DrawMulti(
+                new DrawRegion("-bottom"),
+                new DrawBlurSpin("-rotator", 18f) {{
+                    blurThresh = 0.6f;
+                }},
+                new DrawDefault()
+            );
+
+            ambientSound = Sounds.loopMachine;
+            ambientSoundVolume = 0.5f;
+        }};
         
+        oxyhydrogenHeater = new MultiHeatProducer("oxyhydrogen-heater") {{
+            requirements(Category.crafting, ItemStack.with(
+                Items.beryllium, 100,
+                Items.silicon, 80,
+                Items.tungsten, 50
+            ));
+
+            size = 3;
+            health = 500;
+            hasPower = true;
+            hasLiquids = true;
+
+            consumePower(0.2f);
+ 
+            drawer = new DrawMulti(
+                new DrawRegion("-bottom"),
+                new DrawBlurSpin("-rotator", 30f) {{
+                    blurThresh = 0.6f;
+                }},
+                new DrawDefault(),
+                new DrawHeatOutput(),
+                new DrawGlowRegion() {{
+                    color = Color.valueOf("ff8e42");
+                    alpha = 0.8f;
+                    glowIntensity = 0.8f;
+                    glowScale = 6f;
+                }}
+            );
+
+            recipes.add(
+                new MultiHeatProducer.HeatRecipe(SpaceDustryItems.oxyhydrogen, 9f, 3.5f),
+                new MultiHeatProducer.HeatRecipe(Liquids.hydrogen, 6f, 1.0f)
+            );
+
+            ambientSound = Sounds.loopThruster;
+            ambientSoundVolume = 0.2f;
+        }};
+
         bgsaArcPrintFabricator = new GenericCrafter("bgsa-arc-print-fabricator") {{
             requirements(Category.crafting, ItemStack.with(
                 Items.beryllium, 20,
@@ -85,7 +159,7 @@ public class SpaceDustryBlocks {
             hasPower = true;
             hasItems = true;
 
-            consumePower(0.5f); 
+            consumePower(0.5f);
 
             consumeItems(ItemStack.with(
                 Items.beryllium, 4,
@@ -108,5 +182,45 @@ public class SpaceDustryBlocks {
             ambientSound = Sounds.loopElectricHum;
             ambientSoundVolume = 0.14f;
         }};
+
+        assemblyMachine = new AssemblyMachine("assembly-machine-1") {{
+            requirements(Category.crafting, ItemStack.with(
+                Items.tungsten, 30,
+                SpaceDustryItems.bgsaProcessor, 10,
+                Items.beryllium, 40,
+                Items.graphite, 20,
+                Items.silicon, 20
+            ));
+
+            size = 3;
+            health = 650;
+            itemCapacity = 30;
+            liquidCapacity = 0f;
+            hasPower = true;
+            hasItems = true;
+
+            consumePower(2.0f);
+
+            recipes.add(new MultiRecipeCrafter.Recipe(
+                ItemStack.with(Items.beryllium, 4, Items.silicon, 2, Items.graphite, 4),
+                null,
+                ItemStack.with(SpaceDustryItems.bgsaProcessor, 1),
+                null,
+                115f
+            ));
+
+            // The second recipe, for example.
+            // recipes.add(new MultiRecipeCrafter.Recipe(
+            //     ItemStack.with(Items.thorium, 4, Items.sand, 10),
+            //     null,
+            //     ItemStack.with(Items.phaseFabric, 1),
+            //     null,
+            //     160f
+            // ));
+
+            ambientSound = Sounds.loopMachine;
+            ambientSoundVolume = 0.25f;
+        }};
+
     }
 }

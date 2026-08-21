@@ -10,11 +10,15 @@ import arc.Events;
 import arc.util.Log;
 import com.roit.spacedustry.content.SpaceDustryBlocks;
 import com.roit.spacedustry.content.SpaceDustryItems;
+import com.roit.spacedustry.content.SpaceDustryTechTree;
 import com.roit.spacedustry.ui.SpaceDustryCalcDialog;
+import com.roit.spacedustry.SpaceDustrySettings;
 import mindustry.Vars;
 import mindustry.content.Blocks;
 import mindustry.content.UnitTypes;
 import mindustry.game.EventType;
+import mindustry.game.EventType.ClientLoadEvent;
+import mindustry.game.EventType.Trigger;
 import mindustry.mod.Mod;
 import mindustry.type.Item;
 import mindustry.type.ItemStack;
@@ -22,7 +26,6 @@ import mindustry.ui.Styles;
 import mindustry.world.Block;
 import mindustry.world.blocks.units.UnitFactory;
 import mindustry.world.blocks.units.UnitFactory.UnitPlan;
-
 
 public class SpaceDustry extends Mod {
 
@@ -34,6 +37,7 @@ public class SpaceDustry extends Mod {
     public void loadContent() {
         SpaceDustryItems.load();
         SpaceDustryBlocks.load();
+        SpaceDustryTechTree.load();
 
         addProcessorToPlan(Blocks.tankFabricator, UnitTypes.stell, 4);
         addProcessorToPlan(Blocks.mechFabricator, UnitTypes.merui, 4);
@@ -48,6 +52,13 @@ public class SpaceDustry extends Mod {
         forceEnableItem(Blocks.mechFabricator);
         forceEnableItem(Blocks.shipFabricator);
 
+        SpaceDustrySettings.init();
+
+        Events.on(ClientLoadEvent.class, e -> {
+            SpaceDustrySettings.applyGlobalHeatPatches();
+        });
+
+
         Log.info("bgsaProcessor id: @", SpaceDustryItems.bgsaProcessor.id);
         if (Blocks.mechFabricator instanceof UnitFactory uf) {
             Log.info("mechFabricator itemFilter length: @", uf.itemFilter != null ? uf.itemFilter.length : -1);
@@ -58,7 +69,7 @@ public class SpaceDustry extends Mod {
             }
         }
 
-        Events.on(EventType.ClientLoadEvent.class, e -> {
+        Events.on(ClientLoadEvent.class, e -> {
             SpaceDustryCalcDialog dialog = new SpaceDustryCalcDialog();
  
             Vars.ui.hudGroup.fill(t -> {
@@ -68,7 +79,6 @@ public class SpaceDustry extends Mod {
                     .tooltip(Core.bundle.get("sd.ui.hud.tooltip", "SpaceDustry"));
             });
         });
-
     }
 
     private void addProcessorToPlan(Block factoryBlock, mindustry.type.UnitType unit, int amount) {

@@ -17,7 +17,7 @@ SpaceDustry expands the Erekir campaign by introducing new resources, chemical p
 
 ### Technical Info
 - Author: roit
-- Version: 0.2b
+- Version: 0.3b
 - Target Mindustry Version: 158+
 - Licensing:
   - **Code & Original Assets:** Licensed under the BSD 2-Clause License. See `LICENSE` for details.
@@ -38,7 +38,7 @@ SpaceDustry - это расширение для Экира, добавляющ�
 
 ### Техническая информация
 - Автор: roit
-- Версия: 0.2b
+- Версия: 0.3b
 - Мин. версия игры: 158+
 * Лицензирование:
   * **Код и оригинальные ресурсы:** Распространяются под лицензией BSD 2-Clause. Подробности см. в файле `LICENSE`.
